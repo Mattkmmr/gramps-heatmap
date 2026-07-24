@@ -272,7 +272,9 @@ class ReportClass(Report):
             for place in self.places:
                 if name == place.name:
                     place.count += 1
-            self.places.append(HeatmapPlace(name, lat, lon, 1))
+                    break
+            else:
+                self.places.append(HeatmapPlace(name, lat, lon, 1))
         else:
             for place_ref in place.get_placeref_list():
                 place_new = self.db.get_place_from_handle(place_ref.ref)
